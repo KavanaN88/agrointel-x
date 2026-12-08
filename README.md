@@ -1,6 +1,19 @@
 # AGROINTEL-X (AgriAgent Cloud) — Satellite Crop Health Monitoring
 
-Python (FastAPI) + PostgreSQL/PostGIS + TypeScript/React (Vite) + CSS.
+AI-assisted crop health monitoring and farmer advisory platform. Mini project, Dept. of CSE, SVCE (2026-2027).
+
+## Technology used
+| Layer | Tools |
+|---|---|
+| Back end | Python 3.12, FastAPI, Uvicorn, psycopg 3, Pydantic, Argon2 (argon2-cffi), PyJWT, httpx |
+| Image and geo | NumPy, rasterio, Shapely, OpenCV, Pillow, pytesseract (OCR), pypdf, pypdfium2, ReportLab (PDF report) |
+| Database | PostgreSQL 16 + PostGIS (48 tables); the job queue is a PostgreSQL table, no Redis |
+| Front end | React 18, TypeScript, Vite, React Router, Leaflet / react-leaflet (maps), Three.js (3D field view) |
+| Data sources | Open-Meteo (weather), Sentinel-2 via Copernicus Data Space or Earth Search (live mode, not tested), ISRIC SoilGrids (soil) |
+| AI | Rule-based by default; optional LLM provider (Gemini or Anthropic) when a key is set |
+| Run and deploy | Docker Compose (db, api, worker, Nginx front end, optional MinIO), Terraform for AWS (written, never applied) |
+| Tests | pytest (289 tests) |
+
 Everything is stored in PostgreSQL: farmer accounts, sessions, farm boundaries (PostGIS polygons), weather,
 satellite observations (NDVI images and GeoTIFFs as `bytea`), crop-health results, alerts, delivery logs,
 agent runs, early-risk assessments and ground reports.
@@ -38,7 +51,7 @@ docker compose down           # your data stays (named volumes)
 ```
 Register in the site; to open the admin pages of the Cloud Control Center set `BOOTSTRAP_ADMIN_EMAIL` to your e-mail and restart the api, or run
 `docker compose exec api python scripts/make_admin.py you@example.com`. Backups: `scripts\backup.ps1`, restore from the Cloud page.
-(The Docker stack was validated with `docker compose config`; it has not been started in the build environment.)
+The Docker stack was built and started on a Windows computer (db, api and worker reported healthy). It was not run on Linux or macOS.
 
 ## 1. Start the database (pick one)
 
@@ -77,12 +90,24 @@ Open http://localhost:5173 — welcome page (3-photo animated slideshow), then *
    (healthy → new stress patch → stress getting worse → recovered). Alerts appear in English/Kannada.
 Synthetic data is always labelled `synthetic`; it is not a real satellite image.
 
-## Live Sentinel-2 data (Copernicus Data Space)
-1. Free account: https://dataspace.copernicus.eu
-2. Sentinel Hub dashboard → User settings → OAuth clients → create client.
-3. Put `CDSE_CLIENT_ID` and `CDSE_CLIENT_SECRET` in `backend/.env`, restart the backend, choose **Live Sentinel-2**.
-Scene search uses the public STAC catalogue; pixels (B02, B04, B05, B08, B11, SCL) are clipped to the farm
-polygon through the Sentinel Hub Process API. Clouds are masked with the Scene Classification Layer.
+## Satellite data sources (live mode)
+The platform can fetch real Sentinel-2 L2A imagery from two public sources. Which one is used is set by `SATELLITE_PROVIDER` in `backend/.env`
+(`auto`, `earth_search`, `cdse` or `none`). In `auto` mode Earth Search is used, or Copernicus Data Space when its credentials are set.
+
+| | Option 1: Earth Search | Option 2: Copernicus Data Space (CDSE) |
+|---|---|---|
+| Account | None needed | Free account and an OAuth client |
+| Scene search | STAC API: https://earth-search.aws.element84.com/v1 (run by Element 84) | STAC API: https://stac.dataspace.copernicus.eu/v1 |
+| Login | Not needed | Token: https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token |
+| Pixels | Cloud Optimized GeoTIFFs on AWS; only the needed bands are read, clipped to the farm | Sentinel Hub Process API: https://sh.dataspace.copernicus.eu/api/v1/process |
+| Bands | B02, B04, B05, B08, B11 and the Scene Classification Layer (SCL) | B02, B04, B05, B08, B11 and SCL, clipped to the farm polygon |
+| Settings | `SATELLITE_PROVIDER=earth_search` | `CDSE_CLIENT_ID`, `CDSE_CLIENT_SECRET` |
+| Code | `backend/app/services/earthsearch.py` | `backend/app/services/cdse.py` |
+
+Both read the `sentinel-2-l2a` collection, skip scenes that are too cloudy, and mask clouds with the Scene Classification Layer.
+
+**Status: both are implemented from the public documentation but have not been run against live data.** All results, screenshots and the report use
+**SYNTHETIC DEMO** data. To try live mode, set `SATELLITE_PROVIDER=earth_search` (no account), restart the backend and choose **Live Sentinel-2** on a farm.
 
 ## What is real and what is not (please read)
 | Part | Status |
@@ -127,7 +152,7 @@ AGROINTEL-X and AgriAgent Cloud are the same project. The database is still name
 |---|---|
 | Farm monitoring, Satellite intelligence | Working with synthetic demo data (tested). Live Sentinel-2 via Copernicus is implemented but untested without credentials. |
 | Crop stress detection, Alert intelligence | Working and tested. Alert delivery: in-app stored; email only if SMTP is set; SMS/push are recorded as `not_configured`. |
-| Weather | Observed weather from Open-Meteo, source/time/coverage stored. No forecast is stored or used. |
+| Weather | Observed and forecast weather from Open-Meteo, with source and time. Forecast advisories and the irrigation estimate use the forecast; if it cannot be fetched, nothing is invented. |
 | Soil and crop context | Farmer-entered values plus ISRIC SoilGrids (modelled, labelled). The SoilGrids call is implemented and unit-tested on a sample payload; it could not be reached from my test sandbox. |
 | Uncertainty and evidence | Working. Stress likelihood and evidence confidence are separate; below the confidence floor the status is `INSUFFICIENT_EVIDENCE` and no cause is suggested. |
 | Investigation | Working. Hypotheses with supporting, contradicting and missing evidence, verification step, uncertainty, farmer feedback. Rule-based, not an LLM. |
@@ -138,21 +163,15 @@ The agents are not LLM-driven. They are scheduled, persistent, tool-limited dete
 
 ### Not implemented / not verified
 Redis/Celery (deliberately replaced by the PostgreSQL queue), Alembic migrations (`scripts/init_db.py` applies an idempotent schema), Landsat, SAVI/MSAVI, SMS/push providers, automated equipment control (every recommendation needs the farmer), live push updates in the Cloud pages (they poll).
-Never run in the build environment: `docker compose up`, the S3/MinIO storage backend, AWS deployment, restore of the live database through the UI (restore was proven on a scratch database), Windows paths for backups. Kannada text needs review by a native speaker.
+Never run in the build environment: live Sentinel-2 download, the S3/MinIO storage backend, AWS deployment, restore of the live database through the UI (restore was proven on a scratch database), Windows paths for backups. Kannada text needs review by a native speaker.
 
 ### Updating an existing install
 Extract over the project folder, run `python backend/scripts/init_db.py` (adds any new tables, including the `cloud_*` tables of the Cloud Control Center; keeps data), restart uvicorn, then `npm install` and `npm run dev` in `frontend`. With Docker the api applies the schema itself on start.
 
-
-
-
+## Notes
 - AGROINTEL-X and AgriAgent Cloud are the same project. The database is still named `agriagent`.
-- New tables (created idempotently): `anomaly_events`, `audit_logs`, `what_if_scenarios`. Re-run `python scripts/init_db.py` on an existing DB; data is kept.
-- New: anomaly history timeline, what-if scenarios (model-based), bilingual suggested next step in alerts, audit log, brighter welcome page.
+- Synthetic data is always labelled SYNTHETIC DEMO. It is not a real satellite image.
+- Live satellite mode needs Copernicus credentials (CDSE) or uses Earth Search, which needs none; neither was verified live.
+- Email works only if `SMTP_*` is set; SMS and push are logged as `not_configured`. There is no daily digest.
+- Never commit `.env`; only `.env.example` belongs in the repository.
 - Windows: `backend/app/__init__.py` points PROJ/GDAL at rasterio's bundled data so the PostGIS installer's `PROJ_LIB` does not break NDVI processing.
-
-### Notes
-- AGROINTEL-X and AgriAgent Cloud are the same project. The database is still named `agriagent`.
-- Earlier additions kept: anomaly history timeline, what-if scenarios (model-based), bilingual next-step in alerts, audit log.
-- Windows: `backend/app/__init__.py` points PROJ/GDAL at rasterio's bundled data so the PostGIS installer's `PROJ_LIB` does not break NDVI processing.
-- Live Copernicus mode needs your credentials; Earth Search needs none. Synthetic data is always labelled SYNTHETIC DEMO. Email only works if SMTP is set; SMS/push are logged as `not_configured`. No daily digest.
