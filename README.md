@@ -156,5 +156,3 @@ Extract over the project folder, run `python backend/scripts/init_db.py` (adds a
 - Earlier additions kept: anomaly history timeline, what-if scenarios (model-based), bilingual next-step in alerts, audit log.
 - Windows: `backend/app/__init__.py` points PROJ/GDAL at rasterio's bundled data so the PostGIS installer's `PROJ_LIB` does not break NDVI processing.
 - Live Copernicus mode needs your credentials; Earth Search needs none. Synthetic data is always labelled SYNTHETIC DEMO. Email only works if SMTP is set; SMS/push are logged as `not_configured`. No daily digest.
-#   a g r o i n t e l - x  
- 
