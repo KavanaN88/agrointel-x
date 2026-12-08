@@ -1,0 +1,12 @@
+output "website_url" { value = local.site }
+output "ecr_repository_url" { value = aws_ecr_repository.backend.repository_url }
+output "site_bucket" { value = aws_s3_bucket.site.bucket }
+output "cloudfront_distribution_id" { value = aws_cloudfront_distribution.site.id }
+output "artifact_bucket" { value = aws_s3_bucket.artifacts.bucket }
+output "sqs_queue_url" { value = aws_sqs_queue.jobs.url }
+output "dead_letter_queue_url" { value = aws_sqs_queue.dlq.url }
+output "ecs_cluster" { value = aws_ecs_cluster.main.name }
+output "cdse_secret_arn" { value = aws_secretsmanager_secret.cdse.arn }
+output "private_subnet_ids" { value = aws_subnet.private[*].id }
+output "ecs_security_group_id" { value = aws_security_group.ecs.id }
+output "init_db_task_definition" { value = aws_ecs_task_definition.init_db.family }

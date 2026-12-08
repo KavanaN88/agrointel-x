@@ -1,0 +1,866 @@
+{
+ "version": "india-starter-2026.1",
+ "title": "Starter crop requirement rules for Karnataka / peninsular India (draft)",
+ "review_status": "unreviewed_starter_dataset",
+ "reviewed_by": null,
+ "basis": "Values are general, widely published agronomic ranges compiled by the developer for a first working version. They have NOT been checked line by line against any single document and have NOT been reviewed by an agronomist. They are not a substitute for local recommendations.",
+ "references_to_verify_against": [
+  {
+   "name": "FAO EcoCrop database",
+   "url": "https://ecocrop.apps.fao.org/",
+   "used_for": "pH, temperature and water ranges"
+  },
+  {
+   "name": "ICAR / state agricultural university packages of practices (e.g. UAS Bengaluru, UAS Dharwad)",
+   "url": null,
+   "used_for": "crop calendars, soils, nutrient management for Karnataka"
+  },
+  {
+   "name": "Soil Health Card rating limits (Government of India)",
+   "url": "https://soilhealth.dac.gov.in/",
+   "used_for": "low / medium / high classes for organic carbon, N, P, K"
+  },
+  {
+   "name": "Maas & Hoffman (1977), Crop salt tolerance - current assessment",
+   "url": null,
+   "used_for": "electrical-conductivity thresholds"
+  }
+ ],
+ "seasons_by_month": {
+  "kharif": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "rabi": [
+   11,
+   12,
+   1,
+   2
+  ],
+  "summer": [
+   3,
+   4,
+   5
+  ]
+ },
+ "classes": {
+  "organic_carbon_pct": {
+   "low": [
+    0,
+    0.5
+   ],
+   "medium": [
+    0.5,
+    0.75
+   ],
+   "high": [
+    0.75,
+    100
+   ]
+  },
+  "nitrogen_kg_ha": {
+   "low": [
+    0,
+    280
+   ],
+   "medium": [
+    280,
+    560
+   ],
+   "high": [
+    560,
+    5000
+   ],
+   "method_note": "Available N, alkaline permanganate method"
+  },
+  "phosphorus_kg_ha": {
+   "low": [
+    0,
+    10
+   ],
+   "medium": [
+    10,
+    25
+   ],
+   "high": [
+    25,
+    5000
+   ],
+   "method_note": "Available P, Olsen method"
+  },
+  "potassium_kg_ha": {
+   "low": [
+    0,
+    110
+   ],
+   "medium": [
+    110,
+    280
+   ],
+   "high": [
+    280,
+    5000
+   ],
+   "method_note": "Available K, ammonium acetate method"
+  },
+  "ec_dS_m": {
+   "normal": [
+    0,
+    1
+   ],
+   "critical_for_sensitive_crops": [
+    1,
+    2
+   ],
+   "may_affect_many_crops": [
+    2,
+    4
+   ],
+   "high": [
+    4,
+    100
+   ]
+  },
+  "note": "These class limits assume the laboratory used the methods named above. If your lab used other methods the classes may not apply."
+ },
+ "conversions": {
+  "mg_per_kg_to_kg_per_ha": 2.24,
+  "conversion_note": "Assumes a 0-15 cm furrow slice at about 1.5 g/cm3 bulk density.",
+  "organic_matter_to_organic_carbon": 1.724
+ },
+ "irrigation_reliability_note": "Irrigation reliability factors are the project's existing assumptions (domain.IRRIGATION_RELIABILITY), not measurements.",
+ "crops": [
+  {
+   "id": "rice",
+   "name": {
+    "en": "Rice",
+    "kn": "ಭತ್ತ"
+   },
+   "emoji": "🌾",
+   "group": "cereal",
+   "seasons": [
+    "kharif",
+    "rabi",
+    "summer"
+   ],
+   "ph_opt": [
+    5.5,
+    7.0
+   ],
+   "ph_abs": [
+    4.5,
+    8.5
+   ],
+   "textures": {
+    "good": [
+     "clay",
+     "clay_loam",
+     "silt_loam"
+    ],
+    "ok": [
+     "loam"
+    ],
+    "poor": [
+     "sandy_loam",
+     "sand"
+    ]
+   },
+   "drainage": "needs_wet",
+   "water_mm_season": [
+    900,
+    2500
+   ],
+   "rainfed_ok": false,
+   "irrigation_need": "high",
+   "temp_opt_c": [
+    22,
+    32
+   ],
+   "temp_abs_c": [
+    12,
+    40
+   ],
+   "ec_threshold_dS_m": 3.0,
+   "nutrient_demand": {
+    "N": "high",
+    "P": "medium",
+    "K": "medium"
+   }
+  },
+  {
+   "id": "ragi",
+   "name": {
+    "en": "Finger millet (ragi)",
+    "kn": "ರಾಗಿ"
+   },
+   "emoji": "🌾",
+   "group": "millet",
+   "seasons": [
+    "kharif",
+    "rabi",
+    "summer"
+   ],
+   "ph_opt": [
+    5.0,
+    7.5
+   ],
+   "ph_abs": [
+    4.5,
+    8.2
+   ],
+   "textures": {
+    "good": [
+     "sandy_loam",
+     "loam"
+    ],
+    "ok": [
+     "clay_loam",
+     "silt_loam"
+    ],
+    "poor": [
+     "clay",
+     "sand"
+    ]
+   },
+   "drainage": "sensitive",
+   "water_mm_season": [
+    300,
+    600
+   ],
+   "rainfed_ok": true,
+   "irrigation_need": "low",
+   "temp_opt_c": [
+    20,
+    30
+   ],
+   "temp_abs_c": [
+    10,
+    38
+   ],
+   "ec_threshold_dS_m": null,
+   "nutrient_demand": {
+    "N": "medium",
+    "P": "low",
+    "K": "low"
+   }
+  },
+  {
+   "id": "maize",
+   "name": {
+    "en": "Maize",
+    "kn": "ಮೆಕ್ಕೆಜೋಳ"
+   },
+   "emoji": "🌽",
+   "group": "cereal",
+   "seasons": [
+    "kharif",
+    "rabi",
+    "summer"
+   ],
+   "ph_opt": [
+    5.8,
+    7.5
+   ],
+   "ph_abs": [
+    5.0,
+    8.5
+   ],
+   "textures": {
+    "good": [
+     "loam",
+     "silt_loam",
+     "clay_loam",
+     "sandy_loam"
+    ],
+    "ok": [
+     "clay"
+    ],
+    "poor": [
+     "sand"
+    ]
+   },
+   "drainage": "sensitive",
+   "water_mm_season": [
+    500,
+    800
+   ],
+   "rainfed_ok": true,
+   "irrigation_need": "moderate",
+   "temp_opt_c": [
+    21,
+    30
+   ],
+   "temp_abs_c": [
+    10,
+    40
+   ],
+   "ec_threshold_dS_m": 1.7,
+   "nutrient_demand": {
+    "N": "high",
+    "P": "medium",
+    "K": "medium"
+   }
+  },
+  {
+   "id": "jowar",
+   "name": {
+    "en": "Sorghum (jowar)",
+    "kn": "ಜೋಳ"
+   },
+   "emoji": "🌾",
+   "group": "millet",
+   "seasons": [
+    "kharif",
+    "rabi"
+   ],
+   "ph_opt": [
+    6.0,
+    8.5
+   ],
+   "ph_abs": [
+    5.0,
+    9.0
+   ],
+   "textures": {
+    "good": [
+     "loam",
+     "clay_loam",
+     "clay",
+     "silt_loam"
+    ],
+    "ok": [
+     "sandy_loam"
+    ],
+    "poor": [
+     "sand"
+    ]
+   },
+   "drainage": "moderate",
+   "water_mm_season": [
+    350,
+    600
+   ],
+   "rainfed_ok": true,
+   "irrigation_need": "low",
+   "temp_opt_c": [
+    25,
+    32
+   ],
+   "temp_abs_c": [
+    15,
+    40
+   ],
+   "ec_threshold_dS_m": 6.8,
+   "nutrient_demand": {
+    "N": "medium",
+    "P": "low",
+    "K": "low"
+   }
+  },
+  {
+   "id": "bajra",
+   "name": {
+    "en": "Pearl millet (bajra)",
+    "kn": "ಸಜ್ಜೆ"
+   },
+   "emoji": "🌾",
+   "group": "millet",
+   "seasons": [
+    "kharif",
+    "summer"
+   ],
+   "ph_opt": [
+    5.5,
+    8.0
+   ],
+   "ph_abs": [
+    5.0,
+    9.0
+   ],
+   "textures": {
+    "good": [
+     "sandy_loam",
+     "loam"
+    ],
+    "ok": [
+     "sand",
+     "silt_loam",
+     "clay_loam"
+    ],
+    "poor": [
+     "clay"
+    ]
+   },
+   "drainage": "sensitive",
+   "water_mm_season": [
+    250,
+    500
+   ],
+   "rainfed_ok": true,
+   "irrigation_need": "low",
+   "temp_opt_c": [
+    25,
+    35
+   ],
+   "temp_abs_c": [
+    15,
+    42
+   ],
+   "ec_threshold_dS_m": null,
+   "nutrient_demand": {
+    "N": "medium",
+    "P": "low",
+    "K": "low"
+   }
+  },
+  {
+   "id": "groundnut",
+   "name": {
+    "en": "Groundnut",
+    "kn": "ಕಡಲೆಕಾಯಿ"
+   },
+   "emoji": "🥜",
+   "group": "oilseed",
+   "seasons": [
+    "kharif",
+    "rabi",
+    "summer"
+   ],
+   "ph_opt": [
+    5.8,
+    7.0
+   ],
+   "ph_abs": [
+    5.0,
+    8.0
+   ],
+   "textures": {
+    "good": [
+     "sandy_loam",
+     "loam"
+    ],
+    "ok": [
+     "silt_loam",
+     "clay_loam"
+    ],
+    "poor": [
+     "clay",
+     "sand"
+    ]
+   },
+   "drainage": "sensitive",
+   "water_mm_season": [
+    450,
+    650
+   ],
+   "rainfed_ok": true,
+   "irrigation_need": "low",
+   "temp_opt_c": [
+    22,
+    30
+   ],
+   "temp_abs_c": [
+    15,
+    38
+   ],
+   "ec_threshold_dS_m": 3.2,
+   "nutrient_demand": {
+    "N": "low",
+    "P": "medium",
+    "K": "medium"
+   }
+  },
+  {
+   "id": "tur",
+   "name": {
+    "en": "Pigeon pea (tur)",
+    "kn": "ತೊಗರಿ"
+   },
+   "emoji": "🫘",
+   "group": "pulse",
+   "seasons": [
+    "kharif"
+   ],
+   "ph_opt": [
+    6.0,
+    7.5
+   ],
+   "ph_abs": [
+    5.0,
+    8.5
+   ],
+   "textures": {
+    "good": [
+     "loam",
+     "clay_loam",
+     "sandy_loam"
+    ],
+    "ok": [
+     "clay",
+     "silt_loam"
+    ],
+    "poor": [
+     "sand"
+    ]
+   },
+   "drainage": "sensitive",
+   "water_mm_season": [
+    600,
+    1000
+   ],
+   "rainfed_ok": true,
+   "irrigation_need": "low",
+   "temp_opt_c": [
+    20,
+    30
+   ],
+   "temp_abs_c": [
+    10,
+    38
+   ],
+   "ec_threshold_dS_m": null,
+   "nutrient_demand": {
+    "N": "low",
+    "P": "medium",
+    "K": "low"
+   }
+  },
+  {
+   "id": "chickpea",
+   "name": {
+    "en": "Chickpea (bengal gram)",
+    "kn": "ಕಡಲೆ"
+   },
+   "emoji": "🫘",
+   "group": "pulse",
+   "seasons": [
+    "rabi"
+   ],
+   "ph_opt": [
+    6.0,
+    8.0
+   ],
+   "ph_abs": [
+    5.5,
+    9.0
+   ],
+   "textures": {
+    "good": [
+     "clay_loam",
+     "loam",
+     "clay"
+    ],
+    "ok": [
+     "silt_loam",
+     "sandy_loam"
+    ],
+    "poor": [
+     "sand"
+    ]
+   },
+   "drainage": "sensitive",
+   "water_mm_season": [
+    300,
+    500
+   ],
+   "rainfed_ok": true,
+   "irrigation_need": "low",
+   "temp_opt_c": [
+    18,
+    26
+   ],
+   "temp_abs_c": [
+    5,
+    35
+   ],
+   "ec_threshold_dS_m": null,
+   "nutrient_demand": {
+    "N": "low",
+    "P": "medium",
+    "K": "low"
+   }
+  },
+  {
+   "id": "soybean",
+   "name": {
+    "en": "Soybean",
+    "kn": "ಸೋಯಾಬೀನ್"
+   },
+   "emoji": "🫘",
+   "group": "oilseed",
+   "seasons": [
+    "kharif"
+   ],
+   "ph_opt": [
+    6.0,
+    7.0
+   ],
+   "ph_abs": [
+    5.0,
+    8.0
+   ],
+   "textures": {
+    "good": [
+     "loam",
+     "silt_loam",
+     "clay_loam"
+    ],
+    "ok": [
+     "sandy_loam",
+     "clay"
+    ],
+    "poor": [
+     "sand"
+    ]
+   },
+   "drainage": "sensitive",
+   "water_mm_season": [
+    450,
+    700
+   ],
+   "rainfed_ok": true,
+   "irrigation_need": "moderate",
+   "temp_opt_c": [
+    20,
+    30
+   ],
+   "temp_abs_c": [
+    10,
+    38
+   ],
+   "ec_threshold_dS_m": 5.0,
+   "nutrient_demand": {
+    "N": "low",
+    "P": "medium",
+    "K": "medium"
+   }
+  },
+  {
+   "id": "sunflower",
+   "name": {
+    "en": "Sunflower",
+    "kn": "ಸೂರ್ಯಕಾಂತಿ"
+   },
+   "emoji": "🌻",
+   "group": "oilseed",
+   "seasons": [
+    "kharif",
+    "rabi",
+    "summer"
+   ],
+   "ph_opt": [
+    6.0,
+    7.5
+   ],
+   "ph_abs": [
+    5.5,
+    8.5
+   ],
+   "textures": {
+    "good": [
+     "loam",
+     "clay_loam",
+     "sandy_loam",
+     "silt_loam"
+    ],
+    "ok": [
+     "clay"
+    ],
+    "poor": [
+     "sand"
+    ]
+   },
+   "drainage": "sensitive",
+   "water_mm_season": [
+    500,
+    700
+   ],
+   "rainfed_ok": true,
+   "irrigation_need": "moderate",
+   "temp_opt_c": [
+    20,
+    28
+   ],
+   "temp_abs_c": [
+    10,
+    38
+   ],
+   "ec_threshold_dS_m": 4.8,
+   "nutrient_demand": {
+    "N": "medium",
+    "P": "medium",
+    "K": "medium"
+   }
+  },
+  {
+   "id": "cotton",
+   "name": {
+    "en": "Cotton",
+    "kn": "ಹತ್ತಿ"
+   },
+   "emoji": "☁️",
+   "group": "fibre",
+   "seasons": [
+    "kharif"
+   ],
+   "ph_opt": [
+    6.0,
+    8.0
+   ],
+   "ph_abs": [
+    5.5,
+    8.5
+   ],
+   "textures": {
+    "good": [
+     "clay",
+     "clay_loam",
+     "loam"
+    ],
+    "ok": [
+     "silt_loam",
+     "sandy_loam"
+    ],
+    "poor": [
+     "sand"
+    ]
+   },
+   "drainage": "sensitive",
+   "water_mm_season": [
+    700,
+    1300
+   ],
+   "rainfed_ok": true,
+   "irrigation_need": "moderate",
+   "temp_opt_c": [
+    21,
+    32
+   ],
+   "temp_abs_c": [
+    15,
+    42
+   ],
+   "ec_threshold_dS_m": 7.7,
+   "nutrient_demand": {
+    "N": "high",
+    "P": "medium",
+    "K": "high"
+   }
+  },
+  {
+   "id": "sugarcane",
+   "name": {
+    "en": "Sugarcane",
+    "kn": "ಕಬ್ಬು"
+   },
+   "emoji": "🎋",
+   "group": "cash",
+   "seasons": [
+    "kharif",
+    "rabi",
+    "summer"
+   ],
+   "ph_opt": [
+    6.0,
+    7.8
+   ],
+   "ph_abs": [
+    5.0,
+    8.5
+   ],
+   "textures": {
+    "good": [
+     "loam",
+     "clay_loam",
+     "silt_loam",
+     "clay"
+    ],
+    "ok": [
+     "sandy_loam"
+    ],
+    "poor": [
+     "sand"
+    ]
+   },
+   "drainage": "moderate",
+   "water_mm_season": [
+    1500,
+    2500
+   ],
+   "rainfed_ok": false,
+   "irrigation_need": "high",
+   "temp_opt_c": [
+    24,
+    34
+   ],
+   "temp_abs_c": [
+    15,
+    40
+   ],
+   "ec_threshold_dS_m": 1.7,
+   "nutrient_demand": {
+    "N": "high",
+    "P": "medium",
+    "K": "high"
+   }
+  },
+  {
+   "id": "wheat",
+   "name": {
+    "en": "Wheat",
+    "kn": "ಗೋಧಿ"
+   },
+   "emoji": "🌾",
+   "group": "cereal",
+   "seasons": [
+    "rabi"
+   ],
+   "ph_opt": [
+    6.0,
+    7.5
+   ],
+   "ph_abs": [
+    5.0,
+    8.5
+   ],
+   "textures": {
+    "good": [
+     "loam",
+     "clay_loam",
+     "silt_loam"
+    ],
+    "ok": [
+     "clay",
+     "sandy_loam"
+    ],
+    "poor": [
+     "sand"
+    ]
+   },
+   "drainage": "sensitive",
+   "water_mm_season": [
+    400,
+    650
+   ],
+   "rainfed_ok": true,
+   "irrigation_need": "moderate",
+   "temp_opt_c": [
+    15,
+    24
+   ],
+   "temp_abs_c": [
+    3,
+    32
+   ],
+   "ec_threshold_dS_m": 6.0,
+   "nutrient_demand": {
+    "N": "high",
+    "P": "medium",
+    "K": "medium"
+   }
+  }
+ ]
+}

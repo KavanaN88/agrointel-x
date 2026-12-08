@@ -1,0 +1,68 @@
+import { useT } from "../../i18n";
+
+type B = { en: string; kn: string };
+const S = {
+  title: { en: "AgriAgent Assistant", kn: "AgriAgent ಸಹಾಯಕ" },
+  welcome: { en: "Namaskara! Ask me anything", kn: "ನಮಸ್ಕಾರ! ಏನು ಬೇಕಾದರೂ ಕೇಳಿ" },
+  welcome2: { en: "Type, speak, or attach a photo. I use your farm records for questions about your farm, and say so when I am answering from general knowledge.", kn: "ಟೈಪ್ ಮಾಡಿ, ಮಾತನಾಡಿ, ಅಥವಾ ಫೋಟೋ ಸೇರಿಸಿ. ನಿಮ್ಮ ಜಮೀನಿನ ಪ್ರಶ್ನೆಗಳಿಗೆ ನಿಮ್ಮ ದಾಖಲೆಗಳನ್ನು ಬಳಸುತ್ತೇನೆ; ಸಾಮಾನ್ಯ ಜ್ಞಾನದಿಂದ ಉತ್ತರಿಸಿದರೆ ಹೇಳುತ್ತೇನೆ." },
+  suggestions: { en: "Suggestions (you can ask anything)", kn: "ಸಲಹೆಗಳು (ನೀವು ಏನು ಬೇಕಾದರೂ ಕೇಳಬಹುದು)" },
+  q1: { en: "Do I need to irrigate today?", kn: "ಇಂದು ನೀರು ಹಾಕಬೇಕೇ?" },
+  q2: { en: "Will it rain tomorrow?", kn: "ನಾಳೆ ಮಳೆ ಬರುತ್ತದೆಯೇ?" },
+  q3: { en: "What should I do on my farm today?", kn: "ಇಂದು ನನ್ನ ಜಮೀನಿನಲ್ಲಿ ಏನು ಮಾಡಬೇಕು?" },
+  q4: { en: "How is my crop health?", kn: "ನನ್ನ ಬೆಳೆ ಆರೋಗ್ಯ ಹೇಗಿದೆ?" },
+  q5: { en: "Explain crop rotation in simple words", kn: "ಬೆಳೆ ಸರದಿಯನ್ನು ಸರಳವಾಗಿ ವಿವರಿಸಿ" },
+  q6: { en: "When should I check my field again?", kn: "ಹೊಲವನ್ನು ಮತ್ತೆ ಯಾವಾಗ ನೋಡಬೇಕು?" },
+  ph: { en: "Ask about your farm or anything else…", kn: "ನಿಮ್ಮ ಜಮೀನಿನ ಬಗ್ಗೆ ಅಥವಾ ಬೇರೆ ಏನಾದರೂ ಕೇಳಿ…" },
+  send: { en: "Send", kn: "ಕಳುಹಿಸಿ" }, stop: { en: "Stop", kn: "ನಿಲ್ಲಿಸಿ" }, newChat: { en: "New chat", kn: "ಹೊಸ ಚಾಟ್" },
+  history: { en: "History", kn: "ಇತಿಹಾಸ" }, search: { en: "Search chats", kn: "ಚಾಟ್ ಹುಡುಕಿ" }, noHist: { en: "No saved chats yet.", kn: "ಇನ್ನೂ ಉಳಿಸಿದ ಚಾಟ್ ಇಲ್ಲ." },
+  thisFarm: { en: "This farm only", kn: "ಈ ಜಮೀನು ಮಾತ್ರ" },
+  rename: { en: "Rename", kn: "ಹೆಸರು ಬದಲಿಸಿ" }, del: { en: "Delete", kn: "ಅಳಿಸಿ" }, confirm: { en: "Delete?", kn: "ಅಳಿಸಬೇಕೇ?" }, cancel: { en: "Cancel", kn: "ರದ್ದು" },
+  save: { en: "Save", kn: "ಉಳಿಸಿ" }, exportMd: { en: "Export", kn: "ರಫ್ತು" },
+  farm: { en: "Farm", kn: "ಜಮೀನು" }, noFarm: { en: "No farm selected", kn: "ಜಮೀನು ಆಯ್ಕೆಯಿಲ್ಲ" }, lang: { en: "Language", kn: "ಭಾಷೆ" },
+  llmOn: { en: "AI model connected", kn: "AI ಮಾದರಿ ಸಂಪರ್ಕಿತ" }, llmOff: { en: "No AI model: farm answers only", kn: "AI ಮಾದರಿ ಇಲ್ಲ: ಜಮೀನಿನ ಉತ್ತರ ಮಾತ್ರ" },
+  down: { en: "Assistant service is not reachable", kn: "ಸಹಾಯಕ ಸೇವೆ ತಲುಪುತ್ತಿಲ್ಲ" },
+  sttServer: { en: "Voice: server speech-to-text", kn: "ಧ್ವನಿ: ಸರ್ವರ್ ಮಾತು-ಪಠ್ಯ" }, sttBrowser: { en: "Voice: browser recogniser", kn: "ಧ್ವನಿ: ಬ್ರೌಸರ್ ಗುರುತಿಸುವಿಕೆ" }, sttNone: { en: "Voice input unavailable here", kn: "ಇಲ್ಲಿ ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಲಭ್ಯವಿಲ್ಲ" },
+  sttNote: { en: "Speech recognition can make mistakes, especially in Kannada. Check the text before sending.", kn: "ಮಾತು ಗುರುತಿಸುವಿಕೆಯಲ್ಲಿ ತಪ್ಪುಗಳಾಗಬಹುದು, ವಿಶೇಷವಾಗಿ ಕನ್ನಡದಲ್ಲಿ. ಕಳುಹಿಸುವ ಮೊದಲು ಪಠ್ಯ ಪರಿಶೀಲಿಸಿ." },
+  mic: { en: "Speak", kn: "ಮಾತನಾಡಿ" }, micStop: { en: "Stop and use", kn: "ನಿಲ್ಲಿಸಿ" }, micCancel: { en: "Cancel recording", kn: "ರೆಕಾರ್ಡಿಂಗ್ ರದ್ದು" },
+  st_requesting: { en: "Asking for microphone permission…", kn: "ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿ ಕೇಳಲಾಗುತ್ತಿದೆ…" }, st_listening: { en: "Listening…", kn: "ಕೇಳುತ್ತಿದ್ದೇನೆ…" },
+  st_recording: { en: "Recording", kn: "ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ" }, st_processing: { en: "Turning speech into text…", kn: "ಮಾತನ್ನು ಪಠ್ಯವಾಗಿಸಲಾಗುತ್ತಿದೆ…" },
+  st_idle: { en: "Ready", kn: "ಸಿದ್ಧ" }, st_cancelled: { en: "Cancelled", kn: "ರದ್ದಾಯಿತು" }, st_error: { en: "Voice error", kn: "ಧ್ವನಿ ದೋಷ" },
+  st_generating: { en: "Thinking…", kn: "ಯೋಚಿಸುತ್ತಿದ್ದೇನೆ…" }, st_speaking: { en: "Speaking…", kn: "ಓದುತ್ತಿದ್ದೇನೆ…" },
+  e_denied: { en: "Microphone permission was denied. Allow the microphone in the browser address bar, then try again.", kn: "ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಬ್ರೌಸರ್‌ನ ವಿಳಾಸ ಪಟ್ಟಿಯಲ್ಲಿ ಅನುಮತಿಸಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ." },
+  e_nomic: { en: "No microphone was found.", kn: "ಮೈಕ್ರೊಫೋನ್ ಸಿಗಲಿಲ್ಲ." }, e_nospeech: { en: "I did not hear anything. Try again, closer to the microphone.", kn: "ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ. ಮೈಕ್ರೊಫೋನ್ ಹತ್ತಿರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ." },
+  e_lang: { en: "This browser cannot recognise this language. Type your question instead.", kn: "ಈ ಬ್ರೌಸರ್ ಈ ಭಾಷೆಯನ್ನು ಗುರುತಿಸಲಾರದು. ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ." },
+  e_net: { en: "Speech service could not be reached.", kn: "ಮಾತು ಸೇವೆ ತಲುಪಲಿಲ್ಲ." }, e_generic: { en: "Voice input failed. You can type instead.", kn: "ಧ್ವನಿ ಇನ್‌ಪುಟ್ ವಿಫಲವಾಯಿತು. ಟೈಪ್ ಮಾಡಬಹುದು." },
+  e_insecure: { en: "The microphone needs a secure page (https or localhost).", kn: "ಮೈಕ್ರೊಫೋನ್‌ಗೆ ಸುರಕ್ಷಿತ ಪುಟ ಬೇಕು (https ಅಥವಾ localhost)." },
+  retry: { en: "Try again", kn: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ" },
+  listen: { en: "Listen", kn: "ಕೇಳಿ" }, pause: { en: "Pause", kn: "ವಿರಾಮ" }, resume: { en: "Resume", kn: "ಮುಂದುವರಿಸಿ" }, stopSpeak: { en: "Stop audio", kn: "ಆಡಿಯೋ ನಿಲ್ಲಿಸಿ" },
+  noVoice: { en: "This device has no Kannada voice, so the reply is shown as text only. Install a Kannada voice in your system speech settings.", kn: "ಈ ಸಾಧನದಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಉತ್ತರ ಪಠ್ಯವಾಗಿ ಮಾತ್ರ ತೋರಿಸಲಾಗಿದೆ. ಸಿಸ್ಟಮ್ ಧ್ವನಿ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಸ್ಥಾಪಿಸಿ." },
+  noTts: { en: "This browser cannot read text aloud.", kn: "ಈ ಬ್ರೌಸರ್ ಪಠ್ಯವನ್ನು ಓದಲಾರದು." },
+  voice: { en: "Voice", kn: "ಧ್ವನಿ" }, autoSpeak: { en: "Read replies aloud", kn: "ಉತ್ತರಗಳನ್ನು ಓದಿ ಹೇಳಿ" }, defaultVoice: { en: "Default voice", kn: "ಡೀಫಾಲ್ಟ್ ಧ್ವನಿ" },
+  copy: { en: "Copy", kn: "ನಕಲಿಸಿ" }, copied: { en: "Copied", kn: "ನಕಲಾಯಿತು" }, regen: { en: "Regenerate", kn: "ಮತ್ತೆ ರಚಿಸಿ" },
+  up: { en: "Helpful", kn: "ಉಪಯುಕ್ತ" }, down2: { en: "Not helpful", kn: "ಉಪಯುಕ್ತವಲ್ಲ" },
+  m_farm_records_ai: { en: "From your farm records + AI", kn: "ನಿಮ್ಮ ಜಮೀನಿನ ದಾಖಲೆ + AI" }, m_general_ai: { en: "General knowledge (AI), not your farm records", kn: "ಸಾಮಾನ್ಯ ಜ್ಞಾನ (AI), ನಿಮ್ಮ ದಾಖಲೆಯಲ್ಲ" },
+  m_rule_based: { en: "From your farm records (rule-based, no AI model)", kn: "ನಿಮ್ಮ ಜಮೀನಿನ ದಾಖಲೆಯಿಂದ (ನಿಯಮ ಆಧಾರಿತ, AI ಇಲ್ಲ)" }, m_no_model: { en: "No AI model connected", kn: "AI ಮಾದರಿ ಸಂಪರ್ಕವಿಲ್ಲ" }, m_error: { en: "Model unavailable", kn: "ಮಾದರಿ ಲಭ್ಯವಿಲ್ಲ" },
+  used: { en: "Information used", kn: "ಬಳಸಿದ ಮಾಹಿತಿ" }, missing: { en: "not available", kn: "ಲಭ್ಯವಿಲ್ಲ" },
+  k_measured: { en: "measured", kn: "ಅಳತೆ" }, k_entered: { en: "entered by you", kn: "ನೀವು ನಮೂದಿಸಿದ್ದು" }, k_satellite_derived: { en: "satellite-derived", kn: "ಉಪಗ್ರಹದಿಂದ" },
+  k_forecast: { en: "forecast", kn: "ಮುನ್ಸೂಚನೆ" }, k_estimated: { en: "estimated", kn: "ಅಂದಾಜು" }, k_synthetic: { en: "SYNTHETIC DEMO", kn: "ಕೃತಕ ಡೆಮೊ" },
+  stopped: { en: "Stopped", kn: "ನಿಲ್ಲಿಸಲಾಗಿದೆ" }, cutoff: { en: "The answer was cut off.", kn: "ಉತ್ತರ ಅರ್ಧಕ್ಕೆ ನಿಂತಿತು." }, fail: { en: "The assistant could not answer.", kn: "ಸಹಾಯಕ ಉತ್ತರಿಸಲಾಗಲಿಲ್ಲ." },
+  photo: { en: "Photo", kn: "ಫೋಟೋ" }, camera: { en: "Camera", kn: "ಕ್ಯಾಮೆರಾ" }, report: { en: "Lab report", kn: "ಪ್ರಯೋಗಾಲಯ ವರದಿ" }, remove: { en: "Remove", kn: "ತೆಗೆಯಿರಿ" },
+  reportHelp: { en: "Lab reports are read on the Soil page.", kn: "ಪ್ರಯೋಗಾಲಯ ವರದಿಗಳನ್ನು ಮಣ್ಣು ಪುಟದಲ್ಲಿ ಓದಲಾಗುತ್ತದೆ." },
+  photoNote: { en: "Photos are checked and discarded; only a short colour summary is saved. Colour alone cannot identify a disease.", kn: "ಫೋಟೋಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಅಳಿಸಲಾಗುತ್ತದೆ; ಕಿರು ಬಣ್ಣ ಸಾರಾಂಶ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ. ಬಣ್ಣದಿಂದ ಮಾತ್ರ ರೋಗ ಗುರುತಿಸಲಾಗದು." },
+  kind: { en: "Photo of", kn: "ಫೋಟೋ" },
+  k_crop: { en: "crop", kn: "ಬೆಳೆ" }, k_leaf: { en: "leaf", kn: "ಎಲೆ" }, k_soil: { en: "soil", kn: "ಮಣ್ಣು" }, k_pest: { en: "pest", kn: "ಕೀಟ" }, k_damage: { en: "damage", kn: "ಹಾನಿ" }, k_report: { en: "report", kn: "ವರದಿ" },
+  handsfree: { en: "Hands-free voice", kn: "ಕೈ ಬಳಸದ ಧ್ವನಿ" }, hfTitle: { en: "Hands-free conversation", kn: "ಕೈ ಬಳಸದ ಸಂಭಾಷಣೆ" },
+  hfStart: { en: "Tap to start listening", kn: "ಕೇಳಲು ಪ್ರಾರಂಭಿಸಿ" }, hfEnd: { en: "End voice mode", kn: "ಧ್ವನಿ ಮೋಡ್ ಮುಗಿಸಿ" }, hfInterrupt: { en: "Tap to interrupt and speak", kn: "ತಡೆದು ಮಾತನಾಡಲು ಒತ್ತಿ" },
+  hfNote: { en: "The microphone is on only while this screen is open and shows “Listening”. Close it to stop.", kn: "ಈ ಪರದೆ ತೆರೆದಿದ್ದು “ಕೇಳುತ್ತಿದ್ದೇನೆ” ಎಂದು ತೋರಿಸುವಾಗ ಮಾತ್ರ ಮೈಕ್ ಆನ್ ಇರುತ್ತದೆ. ನಿಲ್ಲಿಸಲು ಮುಚ್ಚಿ." },
+  export: { en: "Export chat", kn: "ಚಾಟ್ ರಫ್ತು" }, you: { en: "You", kn: "ನೀವು" },
+  chars: { en: "characters", kn: "ಅಕ್ಷರಗಳು" }, limit: { en: "Too long", kn: "ಬಹಳ ಉದ್ದ" },
+  open: { en: "Open full assistant", kn: "ಪೂರ್ಣ ಸಹಾಯಕ ತೆರೆಯಿರಿ" }, talk: { en: "Talk to AgriAgent", kn: "AgriAgent ಜೊತೆ ಮಾತನಾಡಿ" },
+  fixLang: { en: "Reply language follows the language you write or speak.", kn: "ನೀವು ಬರೆಯುವ ಅಥವಾ ಮಾತನಾಡುವ ಭಾಷೆಯಲ್ಲಿ ಉತ್ತರ ಬರುತ್ತದೆ." },
+} satisfies Record<string, B>;
+
+export type SKey = keyof typeof S;
+export function useA() {
+  const { lang } = useT();
+  return (k: SKey) => S[k][lang];
+}
+export const sOf = (k: SKey, lang: "en" | "kn") => S[k][lang];

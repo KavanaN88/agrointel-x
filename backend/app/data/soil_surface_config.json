@@ -1,0 +1,8 @@
+{
+  "version": "soil-surface-config-1",
+  "note": "Heuristic thresholds for visible surface screening. They have NOT been validated against labelled field photographs.",
+  "min_mask_pixels": 6000,
+  "cracks": {"blackhat_kernel": 17, "min_contrast": 12, "max_thickness_px": 9, "min_length_frac": 0.06, "few_max": 0.004, "some_max": 0.02},
+  "coarse_fragments": {"bg_median_kernel": 41, "min_diff_L": 14, "min_area_frac": 0.0008, "max_area_frac": 0.05, "min_solidity": 0.8, "few_max_count": 3, "some_max_count": 9},
+  "pale_patches": {"delta_L_min": 18, "max_chroma": 14, "min_area_frac": 0.004, "few_max": 0.02, "some_max": 0.08}
+}

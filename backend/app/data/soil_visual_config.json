@@ -1,0 +1,24 @@
+{
+  "version": "soil-visual-config-1",
+  "note": "Visual appearance categories only. Colour does not establish soil type, minerals, fertility or any chemical property. Thresholds are heuristics that have NOT been validated against labelled soil photos.",
+  "category_map": {
+    "red": {"key": "red_soil", "label": "Red soil", "kn": "ಕೆಂಪು ಮಣ್ಣು"},
+    "reddish_brown": {"key": "reddish_brown_soil", "label": "Reddish-brown soil", "kn": "ಕೆಂಪು-ಕಂದು ಮಣ್ಣು"},
+    "brown": {"key": "brown_soil", "label": "Brown soil", "kn": "ಕಂದು ಮಣ್ಣು"},
+    "light_brown": {"key": "brown_soil", "label": "Light brown soil", "kn": "ತಿಳಿ ಕಂದು ಮಣ್ಣು"},
+    "dark_brown": {"key": "dark_brown_soil", "label": "Dark brown soil", "kn": "ಗಾಢ ಕಂದು ಮಣ್ಣು"},
+    "black_very_dark": {"key": "black_or_dark_soil", "label": "Black or dark soil", "kn": "ಕಪ್ಪು / ಗಾಢ ಮಣ್ಣು"},
+    "yellowish_brown": {"key": "yellowish_soil", "label": "Yellowish soil", "kn": "ಹಳದಿ ಮಿಶ್ರಿತ ಮಣ್ಣು"},
+    "gray": {"key": "other_unclassified", "label": "Other or unclassified soil (grey)", "kn": "ಇತರೆ / ವರ್ಗೀಕರಿಸದ ಮಣ್ಣು"},
+    "outside_soil_range": {"key": "other_unclassified", "label": "Other or unclassified (not a usual soil colour)", "kn": "ಇತರೆ / ವರ್ಗೀಕರಿಸದ"}
+  },
+  "sandy_looking": {"min_L": 58, "max_chroma": 32, "min_grain_edge_density": 0.10, "max_median_aggregate_frac": 0.004,
+                    "label": "Sandy-looking soil", "kn": "ಮರಳಿನಂತೆ ಕಾಣುವ ಮಣ್ಣು"},
+  "segmentation": {"min_soil_fraction_ok": 0.55, "min_soil_fraction_usable": 0.25, "work_side": 640},
+  "texture_surface": {
+    "fine_edge_density_max": 0.05, "coarse_aggregate_frac_min": 0.012,
+    "labels": {"smooth_fine": "Smooth / fine-grained surface", "granular": "Granular surface with small aggregates", "cloddy": "Cloddy surface with larger aggregates", "indeterminate": "Surface texture not clear"}
+  },
+  "vegetation": {"hue_min": 60, "hue_max": 160, "min_saturation": 0.25, "min_value": 0.2, "flag_fraction": 0.03},
+  "wetness_cue": {"glare_fraction_min": 0.02, "max_L": 42}
+}

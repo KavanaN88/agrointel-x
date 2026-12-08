@@ -1,0 +1,37 @@
+{
+  "version": "soil-report-fields-1",
+  "note": "Explicit, editable label mappings for laboratory reports. A label that is not listed here is NOT guessed. Labels for a different quantity (for example total nitrogen, P2O5, K2O) are listed under 'not_equivalent' and are never mapped to the supported parameter.",
+  "units": {
+    "ds/m": "dS/m", "dsm": "dS/m", "ds m-1": "dS/m", "ds/m.": "dS/m", "ms/cm": "mS/cm", "mmhos/cm": "dS/m", "mmho/cm": "dS/m", "µs/cm": "µS/cm", "us/cm": "uS/cm",
+    "kg/ha": "kg/ha", "kg/hectare": "kg/ha", "kgs/ha": "kg/ha", "kg ha-1": "kg/ha", "mg/kg": "mg/kg", "ppm": "ppm", "%": "%", "per cent": "%", "percent": "%", "g/kg": "g/kg"
+  },
+  "unsupported_units": ["kg/acre", "lb/acre", "lbs/acre", "cmol/kg", "meq/100g", "me/100g", "t/ha"],
+  "parameters": {
+    "ph": {"api": "soil_ph", "label": "Soil pH", "aliases": ["soil ph", "ph value", "ph (1:2.5)", "ph", "soil reaction", "reaction"], "units": [], "default_unit": "pH",
+           "methods": ["1:2.5", "1:5", "1:1", "saturation paste", "cacl2", "kcl", "water"]},
+    "ec": {"api": "salinity_ec", "label": "Electrical conductivity (EC)", "aliases": ["electrical conductivity", "elec. conductivity", "elect conductivity", "conductivity", "ec"], "units": ["dS/m", "mS/cm", "µS/cm", "uS/cm"],
+           "methods": ["1:2.5", "1:5", "1:2", "saturation extract"], "not_equivalent": ["total soluble salts", "tss"]},
+    "organic_carbon": {"api": "organic_carbon", "label": "Organic carbon", "aliases": ["organic carbon", "org. carbon", "org carbon", "oc"], "units": ["%", "g/kg"],
+           "methods": ["walkley-black", "walkley black", "dry combustion", "loss on ignition", "titration"], "also": {"organic matter": "% organic matter"}},
+    "nitrogen": {"api": "available_nitrogen", "label": "Available nitrogen", "aliases": ["available nitrogen", "avail. nitrogen", "avail nitrogen", "available n", "alkaline permanganate", "kmno4"], "units": ["kg/ha", "mg/kg", "ppm"],
+           "methods": ["alkaline permanganate", "kmno4", "subbiah"], "ambiguous_aliases": ["nitrogen"], "not_equivalent": ["total nitrogen", "total n", "kjeldahl", "nitrate", "ammonium"]},
+    "phosphorus": {"api": "available_phosphorus", "label": "Available phosphorus", "aliases": ["available phosphorus", "avail. phosphorus", "avail phosphorus", "available p", "avail. p", "avail p", "olsen p", "bray p", "phosphorus"], "units": ["kg/ha", "mg/kg", "ppm"],
+           "methods": ["olsen", "bray", "mehlich"], "not_equivalent": ["p2o5", "phosphate", "total phosphorus"]},
+    "potassium": {"api": "available_potassium", "label": "Available potassium", "aliases": ["available potassium", "avail. potassium", "avail potassium", "available k", "ammonium acetate k", "potassium"], "units": ["kg/ha", "mg/kg", "ppm"],
+           "methods": ["ammonium acetate", "nh4oac", "flame photometer", "mehlich"], "not_equivalent": ["k2o", "exchangeable potassium", "total potassium"]},
+    "moisture": {"api": "soil_moisture", "label": "Soil moisture", "aliases": ["soil moisture", "moisture content", "moisture", "water content"], "units": ["%"], "methods": ["gravimetric", "oven"]},
+    "sand": {"api": "sand_percentage", "label": "Sand", "aliases": ["sand", "sand %", "sand (%)"], "units": ["%"], "methods": ["hydrometer", "pipette", "laser"], "anchor_line_start": true},
+    "silt": {"api": "silt_percentage", "label": "Silt", "aliases": ["silt", "silt %", "silt (%)"], "units": ["%"], "methods": ["hydrometer", "pipette", "laser"], "anchor_line_start": true},
+    "clay": {"api": "clay_percentage", "label": "Clay", "aliases": ["clay", "clay %", "clay (%)"], "units": ["%"], "methods": ["hydrometer", "pipette", "laser"], "anchor_line_start": true},
+    "texture": {"api": "texture_class", "label": "Texture class", "aliases": ["soil texture", "textural class", "texture class", "texture"], "units": [], "text_valued": true},
+    "drainage": {"api": "drainage", "label": "Drainage", "aliases": ["drainage class", "drainage"], "units": [], "text_valued": true}
+  },
+  "texture_words": {"sand": "sand", "sandy": "sand", "sandy loam": "sandy_loam", "loam": "loam", "silt loam": "silt_loam", "clay loam": "clay_loam", "clay": "clay", "clayey": "clay"},
+  "drainage_words": {"well drained": "well", "well": "well", "moderately drained": "moderate", "moderate": "moderate", "imperfectly drained": "moderate", "poorly drained": "poor", "poor": "poor", "very poorly drained": "very_poor", "very poor": "very_poor"},
+  "metadata_labels": {
+    "sample_id": ["sample no", "sample number", "sample id", "lab no", "lab number", "serial no", "sl. no", "sl no", "id no", "sample code", "sample"],
+    "report_date": ["report date", "date of report", "date of analysis", "analysis date", "date of issue", "reported on"],
+    "sampling_date": ["date of sampling", "sampling date", "date of collection", "collection date", "sample collected on", "collected on", "date sampled"]
+  },
+  "lab_name_keywords": ["laborator", "soil testing", "institute", "university", "krishi", "kvk", "agricultural", "research station", "soil health"]
+}

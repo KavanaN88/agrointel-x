@@ -1,0 +1,101 @@
+# Local stack.  Default:           docker compose up --build        -> site http://localhost:8080 , API http://localhost:8000
+# With S3-compatible storage:      docker compose --profile s3 up --build   (MinIO, local emulator only)
+# Needs no AWS account. Compose-only credentials below are for local development and are not used anywhere else.
+x-api-env: &api-env
+  DATABASE_URL: postgresql://agriagent:agriagent@db:5432/agriagent
+  CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+  STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
+  LOCAL_STORAGE_DIR: /app/storage
+  S3_BUCKET_NAME: ${S3_BUCKET_NAME:-agriagent-local}
+  S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
+  AWS_REGION: ${AWS_REGION:-us-east-1}
+  AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+  AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+  SATELLITE_PROVIDER: ${SATELLITE_PROVIDER:-auto}
+  CDSE_CLIENT_ID: ${CDSE_CLIENT_ID:-}
+  CDSE_CLIENT_SECRET: ${CDSE_CLIENT_SECRET:-}
+  BACKUP_DIR: /app/backups
+  BACKUP_SCHEDULE: ${BACKUP_SCHEDULE:-manual}
+  BACKUP_KEEP: ${BACKUP_KEEP:-7}
+  BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-}
+  STORAGE_QUOTA_MB: ${STORAGE_QUOTA_MB:-1024}
+  MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-25}
+  LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+  LLM_URL: ${LLM_URL:-}
+  LLM_API_KEY: ${LLM_API_KEY:-}
+  LLM_MODEL: ${LLM_MODEL:-}
+  JWT_SECRET: ${JWT_SECRET:-local-dev-only-secret-change-me-0123456789}
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: agriagent
+      POSTGRES_PASSWORD: agriagent
+      POSTGRES_DB: agriagent
+    restart: unless-stopped
+    ports: ["127.0.0.1:5433:5432"]          # this computer only; 5433 so it never clashes with a PostgreSQL already installed on 5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agriagent"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      <<: *api-env
+      WORKER_ENABLED: "false"          # the worker service does the background work
+      SCHEDULER_ENABLED: "false"
+    # Applies database/schema.sql (idempotent) so tables added by a new version also appear in an existing volume.
+    command: sh -c "python scripts/init_db.py && uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips '*'"
+    restart: unless-stopped
+    ports: ["8000:8000"]
+    volumes: [artifacts:/app/storage, backups:/app/backups, "./database:/database:ro"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on: { db: { condition: service_healthy } }
+
+  worker:
+    build: ./backend
+    command: python -m app.worker
+    environment:
+      <<: *api-env
+      WORKER_CONCURRENCY: "1"
+    restart: unless-stopped
+    volumes: [artifacts:/app/storage, backups:/app/backups]
+    healthcheck:
+      test: ["CMD", "python", "scripts/healthcheck_worker.py"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    depends_on:
+      db: { condition: service_healthy }
+      api: { condition: service_healthy }
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports: ["8080:80"]
+    depends_on: { api: { condition: service_healthy } }
+
+  minio:                                # optional S3 emulator for testing STORAGE_BACKEND=s3 without AWS
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment: { MINIO_ROOT_USER: minioadmin, MINIO_ROOT_PASSWORD: minioadmin }
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [miniodata:/data]
+    profiles: ["s3"]
+
+volumes:
+  pgdata:
+  artifacts:
+  backups:
+  miniodata:

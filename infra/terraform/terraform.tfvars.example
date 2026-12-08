@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars (which is git-ignored) and edit. No secrets belong in this file.
+region      = "ap-south-1"
+environment = "prod"
+alert_email = "you@example.com"
+# monthly_budget_usd     = 50     # set a number you are comfortable with; 0 disables the budget
+# worker_desired_count   = 0      # pause processing to save cost
+# enable_nat             = true   # needed for the worker to reach Copernicus; costs money while it exists
+# db_deletion_protection = false  # set false only when you really want `terraform destroy` to work
+# db_skip_final_snapshot = true   # (test stacks only)
